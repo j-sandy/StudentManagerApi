@@ -10,6 +10,7 @@ A Spring Boot REST API application for managing student records with header-base
 - Update student records by class and section
 - Delete student records by class and section
 - Header-based authentication for all API endpoints
+- Persistent JSON file storage - data survives application restarts
 
 ## Authentication
 
@@ -261,7 +262,9 @@ curl -X DELETE http://localhost:5000/api/students/class/10/section/A \
 - **Java 17+** (GraalVM)
 - **Spring Boot 3.1.5**
 - **Maven** for dependency management
-- **In-memory data storage** using ConcurrentHashMap with thread-safe AtomicInteger for ID generation
+- **Data Storage**: ConcurrentHashMap with thread-safe AtomicInteger for ID generation
+- **Persistence**: JSON file storage using Jackson ObjectMapper (students-data.json)
+- **Auto-load**: Data automatically loads from JSON file on application startup
 
 ## Running the Application
 
@@ -303,6 +306,33 @@ src/
 │   └── resources/
 │       └── application.properties
 ```
+
+## Data Persistence
+
+Student data is automatically saved to `students-data.json` in the project root directory:
+- **Automatic Save**: Data is saved to file after every create, update, or delete operation
+- **Automatic Load**: Data is loaded from file when the application starts
+- **Format**: Pretty-printed JSON for easy readability and manual editing if needed
+- **ID Counter**: The ID counter is restored from the highest existing ID on startup
+
+### Example JSON File
+```json
+[ {
+  "id" : "STU0001",
+  "name" : "Alice Johnson",
+  "age" : 15,
+  "studentClass" : "9",
+  "section" : "A"
+}, {
+  "id" : "STU0002",
+  "name" : "Bob Smith",
+  "age" : 16,
+  "studentClass" : "10",
+  "section" : "B"
+} ]
+```
+
+**Note**: If the JSON file doesn't exist, the application will start with an empty database and create the file on the first student creation.
 
 ## Error Responses
 

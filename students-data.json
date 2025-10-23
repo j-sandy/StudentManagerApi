@@ -1,0 +1,19 @@
+[ {
+  "id" : "STU0001",
+  "name" : "Alice Johnson",
+  "age" : 15,
+  "studentClass" : "9",
+  "section" : "A"
+}, {
+  "id" : "STU0002",
+  "name" : "Bob Smith",
+  "age" : 16,
+  "studentClass" : "10",
+  "section" : "B"
+}, {
+  "id" : "STU0003",
+  "name" : "Charlie Davis",
+  "age" : 14,
+  "studentClass" : "8",
+  "section" : "C"
+} ]
