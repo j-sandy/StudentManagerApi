@@ -85,6 +85,8 @@ student-management-api/
 - Implemented ID counter restoration from highest existing student ID
 - Data now survives application restarts
 - Pretty-printed JSON format for human readability
+- Added ReentrantReadWriteLock for thread-safe file operations
+- Write lock protects both save and load operations to prevent file corruption from concurrent access
 
 **October 23, 2025 - Security & Thread-Safety Improvements**
 - Fixed thread-safety issue: Replaced int idCounter with AtomicInteger for concurrent-safe ID generation
