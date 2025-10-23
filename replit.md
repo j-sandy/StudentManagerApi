@@ -12,7 +12,7 @@ This is a Spring Boot REST API application for managing student records. The app
 - Manage student records with name, age, class, and section information
 - Provide REST API endpoints for creating, reading, updating, and deleting student data
 - Implement secure access through header-based authentication
-- Store data in-memory for MVP functionality
+- Store data persistently in JSON file format with automatic save/load functionality
 
 ## Project Architecture
 
@@ -22,7 +22,8 @@ This is a Spring Boot REST API application for managing student records. The app
 - **Java Version**: Java 17 (GraalVM 22.3)
 - **Server**: Embedded Tomcat
 - **Port**: 5000
-- **Data Storage**: In-memory (ConcurrentHashMap)
+- **Data Storage**: ConcurrentHashMap (in-memory) with JSON file persistence
+- **Persistence**: Jackson ObjectMapper for JSON serialization/deserialization
 
 ### Project Structure
 ```
@@ -68,12 +69,23 @@ student-management-api/
 - All endpoints protected by AuthenticationFilter
 - Production deployments should use custom credentials via environment variables
 
-### 4. Data Storage
+### 4. Data Storage & Persistence
 - In-memory storage using ConcurrentHashMap for thread-safe data operations
 - Thread-safe ID generation using AtomicInteger
-- Data persists only during application runtime
+- JSON file persistence (students-data.json) for data durability
+- Automatic save to file on create, update, and delete operations
+- Automatic load from file on application startup using @PostConstruct
+- ID counter restoration from highest existing ID to prevent duplicates
 
 ## Recent Changes
+**October 23, 2025 - JSON File Persistence**
+- Added JSON file persistence using Jackson ObjectMapper
+- Implemented automatic save to students-data.json on all data modifications
+- Added @PostConstruct method to load existing data on application startup
+- Implemented ID counter restoration from highest existing student ID
+- Data now survives application restarts
+- Pretty-printed JSON format for human readability
+
 **October 23, 2025 - Security & Thread-Safety Improvements**
 - Fixed thread-safety issue: Replaced int idCounter with AtomicInteger for concurrent-safe ID generation
 - Enhanced security: Externalized authentication credentials to environment variables
@@ -92,10 +104,13 @@ student-management-api/
 
 ## Dependencies
 ```xml
-- spring-boot-starter-web (REST API support)
+- spring-boot-starter-web (REST API support, includes Jackson for JSON)
 - spring-boot-starter-validation (Input validation)
 - spring-boot-devtools (Development tools)
 ```
+
+## Data Files
+- **students-data.json**: Persistent storage file for student records (auto-created)
 
 ## Configuration
 - Server port: 5000
